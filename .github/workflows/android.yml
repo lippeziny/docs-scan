@@ -23,6 +23,13 @@ jobs:
 
       - name: Instalar o Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          # O pacote legado "tools" foi removido do repositório do Android SDK
+          # pelo Google e o padrão desta action ainda tenta instalá-lo, o que
+          # quebra o build com "Failed to find package 'tools'" (sdkmanager,
+          # exit code 1) antes mesmo do Gradle rodar. Instalar só os pacotes
+          # que o projeto usa (compileSdk 34).
+          packages: "platform-tools platforms;android-34 build-tools;34.0.0"
 
       - name: Instalar o Gradle
         uses: gradle/actions/setup-gradle@v3
