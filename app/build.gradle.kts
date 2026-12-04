@@ -1,5 +1,5 @@
-# DocScan Open — app de código aberto para digitalizar documentos
-# Licença: Apache 2.0 (ver LICENSE)
+// DocScan Open — app de código aberto para digitalizar documentos
+// Licença: Apache 2.0 (ver LICENSE)
 
 plugins {
     id("com.android.application")
